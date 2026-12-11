@@ -189,33 +189,61 @@ body {
 
 .stage {
     position: relative;
+    height: 270px;
     margin-top: auto;
-    padding-top: 2.5rem;
 }
 
-.mountains {
+.boulevard {
+    position: absolute;
+    inset: 0 0 0;
+    overflow: hidden;
+}
+
+.boulevard-buildings {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 140px;
-    height: 200px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath fill='%23e6e3d6' d='M0 200V150L120 90L200 120L320 50L420 110L520 80L640 140L760 70L880 120L1000 60L1100 110L1200 150V200Z'/%3E%3C/svg%3E") repeat-x bottom / 1200px 200px;
-    animation: drift 80s linear infinite;
+    bottom: 116px;
+    height: 154px;
+    background: linear-gradient(90deg, transparent 0 8%, #d6d8d2 8% 17%, transparent 17% 21%, #c8ccc5 21% 31%, transparent 31% 36%, #dde0da 36% 48%, transparent 48% 53%, #c7cbc4 53% 67%, transparent 67% 72%, #d9dcd6 72% 83%, transparent 83% 87%, #cbd0c9 87% 100%) bottom / 100% 100%;
+    clip-path: polygon(0 40%, 9% 25%, 18% 42%, 28% 18%, 38% 38%, 50% 28%, 61% 43%, 72% 18%, 82% 36%, 92% 22%, 100% 40%, 100% 100%, 0 100%);
+    animation: boulevardMove 18s linear infinite;
 }
 
-.road {
-    position: relative;
-    height: 140px;
-    background: var(--road);
-    border-top: 6px solid #2f3944;
+.boulevard-buildings::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0;
+    background: repeating-linear-gradient(90deg, #7d8784 0 22px, transparent 22px 48px);
+    opacity: .38;
 }
 
-.road::before {
+.boulevard-sidewalk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 92px;
+    height: 28px;
+    background: repeating-linear-gradient(90deg, #d9d6c9 0 110px, #bbb8ac 110px 114px);
+    border-top: 4px solid #eef0e8;
+    animation: boulevardMove 2.8s linear infinite;
+}
+
+.boulevard-road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 92px;
+    background: linear-gradient(90deg, transparent 0 12%, rgba(255,255,255,.12) 12% 12.5%, transparent 12.5% 100%) 0 0 / 160px 100%, linear-gradient(180deg, #343d44 0 8%, var(--road) 8% 100%);
+}
+
+.boulevard-road::before {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    top: 70%;
+    top: 58%;
     height: 6px;
     background: linear-gradient(90deg, var(--paint) 56px, transparent 56px) repeat-x 0 0 / 120px 6px;
     animation: roadMove .8s linear infinite;
@@ -223,35 +251,39 @@ body {
 
 .hero-car {
     position: absolute;
-    bottom: 62px;
-    right: 8%;
-    width: min(440px, 74vw);
+    bottom: 34px;
+    right: 7%;
+    width: min(560px, 68vw);
+    max-height: 210px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 16px rgba(28, 34, 41, .32));
     transform: translateX(-120vw);
     animation: driveIn 2.4s var(--ease) .4s forwards;
     z-index: 3;
 }
 
-.hero-car svg {
-    display: block;
-    width: 100%;
-    overflow: visible;
-    animation: bob .7s ease-in-out infinite alternate;
-}
-
-.wheel {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: spin .45s linear infinite;
-}
-
-.beam {
-    animation: beam 2.2s ease-in-out infinite;
-}
-
 @media (max-width: 767.98px) {
+    .stage {
+        height: 220px;
+    }
+
+    .boulevard-buildings {
+        bottom: 92px;
+        height: 128px;
+    }
+
+    .boulevard-sidewalk {
+        bottom: 72px;
+    }
+
+    .boulevard-road {
+        height: 72px;
+    }
+
     .hero-car {
-        right: 4%;
-        bottom: 58px;
+        right: 1%;
+        bottom: 24px;
+        width: 82vw;
     }
 }
 
@@ -766,7 +798,7 @@ body {
     }
 }
 
-@keyframes drift {
+@keyframes boulevardMove {
     to {
         background-position-x: -1200px;
     }
