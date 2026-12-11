@@ -80,7 +80,7 @@ namespace CarRentalSystem.WebMVC
             app.MapControllerRoute(
                 "RouteWithAreas",
                 "{area:exists}/{controller}/{action}/{id?}",
-                new { controller = "Home", action = "Index" },
+                new { controller = "Login", action = "Index" },
                 new { area = "[a-zA-Z0-9]+", id = "\\d+" }
             );
 

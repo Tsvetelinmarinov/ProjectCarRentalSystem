@@ -107,7 +107,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Areas\Identity\Views\" />
+    <Folder Include="Areas\Identity\" />
     <Folder Include="wwwroot\images\cars\" />
     <Folder Include="wwwroot\images\design\" />
   </ItemGroup>
