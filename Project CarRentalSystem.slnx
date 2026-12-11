@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Database Layer/">
+    <Project Path="CarRentalSystem.Data.EntityModels/CarRentalSystem.Data.EntityModels.csproj" Id="a4ae8d9c-4979-4632-bd4e-c8357791a500" />
+    <Project Path="CarRentalSystem.Data.Exceptions/CarRentalSystem.Data.Exceptions.csproj" Id="4a790b17-1580-4e16-b533-ae81a0394926" />
+    <Project Path="CarRentalSystem.Data/CarRentalSystem.Data.csproj" Id="9cd1fef3-c184-4c22-88e0-86398b6150a7" />
+  </Folder>
+  <Folder Name="/Service Layer/">
+    <Project Path="CarRentalSystem.Services.AutoMapper/CarRentalSystem.Services.AutoMapper.csproj" Id="a96cf68a-d30f-4c4e-a024-c6404a12179c" />
+    <Project Path="CarRentalSystem.Services.Constants/CarRentalSystem.Services.Constants.csproj" Id="96c8b60d-453b-41cd-9129-b017201dbfc7" />
+    <Project Path="CarRentalSystem.Services.Exceptions/CarRentalSystem.Services.Exceptions.csproj" Id="a4bc0036-ebea-4dba-b944-e9df86beabf3" />
+    <Project Path="CarRentalSystem.Services.ServiceModels/CarRentalSystem.Services.ServiceModels.csproj" Id="46836202-c844-426f-9796-309c576ff218" />
+    <Project Path="CarRentalSystem.Services/CarRentalSystem.Services.csproj" Id="4d984bb7-2447-4d3a-9341-ad71d3d2a4d5" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Web Layer/">
+    <Project Path="CarRentalSystem.WebMVC.AutoMapper/CarRentalSystem.WebMVC.AutoMapper.csproj" />
+    <Project Path="CarRentalSystem.WebMVC.Constants/CarRentalSystem.WebMVC.Constants.csproj" />
+    <Project Path="CarRentalSystem.WebMVC.Exceptions/CarRentalSystem.WebMVC.Exceptions.csproj" />
+    <Project Path="CarRentalSystem.WebMVC.ViewModels/CarRentalSystem.WebMVC.ViewModels.csproj" />
+    <Project Path="CarRentalSystem.WebMVC/CarRentalSystem.WebMVC.csproj" Id="1a95c3e2-d88f-498f-b206-4cd835c03bdf" />
+  </Folder>
+</Solution>

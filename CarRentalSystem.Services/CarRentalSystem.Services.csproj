@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CarRentalSystem.Services.AutoMapper\CarRentalSystem.Services.AutoMapper.csproj" />
+    <ProjectReference Include="..\CarRentalSystem.Services.Constants\CarRentalSystem.Services.Constants.csproj" />
+    <ProjectReference Include="..\CarRentalSystem.Services.Exceptions\CarRentalSystem.Services.Exceptions.csproj" />
+    <ProjectReference Include="..\CarRentalSystem.Services.ServiceModels\CarRentalSystem.Services.ServiceModels.csproj" />
+  </ItemGroup>
+
+</Project>
