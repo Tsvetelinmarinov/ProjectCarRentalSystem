@@ -187,106 +187,326 @@ body {
     color: #e0a100;
 }
 
+/* ---------- Сцена: Градски булевард и автомобил ---------- */
 .stage {
     position: relative;
-    height: 270px;
+    height: 300px;
     margin-top: auto;
 }
 
 .boulevard {
     position: absolute;
-    inset: 0 0 0;
+    inset: 0;
     overflow: hidden;
+    background: linear-gradient(180deg, rgba(244, 243, 238, 0) 0%, rgba(223, 231, 238, 0.55) 60%);
 }
 
-.boulevard-buildings {
+/* Далечен градски силует (бавно движение) */
+.city-far {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 116px;
-    height: 154px;
-    background: linear-gradient(90deg, transparent 0 8%, #d6d8d2 8% 17%, transparent 17% 21%, #c8ccc5 21% 31%, transparent 31% 36%, #dde0da 36% 48%, transparent 48% 53%, #c7cbc4 53% 67%, transparent 67% 72%, #d9dcd6 72% 83%, transparent 83% 87%, #cbd0c9 87% 100%) bottom / 100% 100%;
-    clip-path: polygon(0 40%, 9% 25%, 18% 42%, 28% 18%, 38% 38%, 50% 28%, 61% 43%, 72% 18%, 82% 36%, 92% 22%, 100% 40%, 100% 100%, 0 100%);
-    animation: boulevardMove 18s linear infinite;
+    bottom: 112px;
+    height: 165px;
+    overflow: hidden;
+    z-index: 1;
 }
 
-.boulevard-buildings::after {
+.city-far-track {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: trackScroll 48s linear infinite;
+}
+
+.city-far-track svg {
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+/* Близки градски сгради, лампи и дървета (средна скорост) */
+.city-near {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 112px;
+    height: 185px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.city-near-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: trackScroll 20s linear infinite;
+}
+
+.city-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+    padding-right: 28px;
+    height: 100%;
+}
+
+.urban-bldg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 10px 25px rgba(18, 23, 28, 0.12);
+    overflow: hidden;
+}
+
+.b-glass {
+    width: 175px;
+    height: 168px;
+    background: linear-gradient(160deg, #4b6578 0%, #2b3e4c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.b-stone {
+    width: 150px;
+    height: 138px;
+    background: linear-gradient(180deg, #e5dfd3 0%, #cfc7b8 100%);
+    border: 1px solid rgba(28, 34, 41, 0.14);
+}
+
+.b-modern {
+    width: 210px;
+    height: 180px;
+    background: linear-gradient(180deg, #343d46 0%, #1f262d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.b-roof {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.b-cornice {
+    height: 10px;
+    background: #b5ad9e;
+    border-bottom: 2px solid rgba(28, 34, 41, 0.15);
+}
+
+.b-windows {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    flex: 1;
+}
+
+.b-glass .b-windows {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.b-stone .b-windows {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.b-modern .b-windows {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.b-windows i {
+    border-radius: 2px;
+    background: linear-gradient(135deg, #b8d4e3 0%, #7ba1b7 100%);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.b-stone .b-windows i {
+    background: linear-gradient(180deg, #495863 0%, #2c3740 100%);
+    border: 1.5px solid #f7f5f0;
+}
+
+/* Топло светещи прозорци на места */
+.b-modern .b-windows i:nth-child(3n+1),
+.b-glass .b-windows i:nth-child(4n+2) {
+    background: linear-gradient(135deg, #ffe799 0%, #f7b801 100%);
+    opacity: 0.85;
+}
+
+.b-ground {
+    height: 28px;
+    background: rgba(15, 20, 26, 0.78);
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    border-top: 2px solid var(--paint);
+}
+
+.b-ground span {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: #fff;
+    opacity: 0.85;
+}
+
+/* Улични лампи */
+.street-lamp {
+    position: relative;
+    width: 4px;
+    height: 112px;
+    background: #38424b;
+    border-radius: 2px 2px 0 0;
+}
+
+.street-lamp::before {
     content: "";
     position: absolute;
-    inset: 55% 0 0;
-    background: repeating-linear-gradient(90deg, #7d8784 0 22px, transparent 22px 48px);
-    opacity: .38;
+    top: 2px;
+    left: -10px;
+    width: 24px;
+    height: 5px;
+    background: #273038;
+    border-radius: 4px;
 }
 
+.street-lamp::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: -16px;
+    width: 36px;
+    height: 45px;
+    background: radial-gradient(ellipse at top, rgba(255, 232, 150, 0.45) 0%, transparent 75%);
+    pointer-events: none;
+}
+
+/* Градски дървета */
+.urban-tree {
+    position: relative;
+    width: 8px;
+    height: 52px;
+    background: #5c4938;
+    border-radius: 2px 2px 0 0;
+}
+
+.urban-tree::before {
+    content: "";
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 66px;
+    height: 62px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7d9e54 0%, #4e6e36 65%, #375025 100%);
+    box-shadow: 0 8px 14px rgba(18, 23, 28, 0.16);
+}
+
+/* Тротоар (бързо движение) */
 .boulevard-sidewalk {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 92px;
-    height: 28px;
-    background: repeating-linear-gradient(90deg, #d9d6c9 0 110px, #bbb8ac 110px 114px);
-    border-top: 4px solid #eef0e8;
-    animation: boulevardMove 2.8s linear infinite;
+    height: 22px;
+    z-index: 3;
+    background: repeating-linear-gradient(90deg, #dcd9cf 0 88px, #b8b4a8 88px 90px);
+    border-top: 3px solid #efede6;
+    border-bottom: 5px solid #969389;
+    animation: sidewalkScroll 2.2s linear infinite;
 }
 
+/* Асфалтов булевард */
 .boulevard-road {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     height: 92px;
-    background: linear-gradient(90deg, transparent 0 12%, rgba(255,255,255,.12) 12% 12.5%, transparent 12.5% 100%) 0 0 / 160px 100%, linear-gradient(180deg, #343d44 0 8%, var(--road) 8% 100%);
+    z-index: 3;
+    background: linear-gradient(180deg, #272f37 0%, #171c22 35%, #11151a 100%);
+    box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.45);
 }
 
+/* Пътна маркировка (осева линия) */
 .boulevard-road::before {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    top: 58%;
-    height: 6px;
-    background: linear-gradient(90deg, var(--paint) 56px, transparent 56px) repeat-x 0 0 / 120px 6px;
-    animation: roadMove .8s linear infinite;
+    top: 52%;
+    height: 5px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.8) 54px, transparent 54px) repeat-x 0 0 / 130px 5px;
+    animation: roadMove .55s linear infinite;
 }
 
-.hero-car {
+/* Жълта бус/крайна лента в долния край */
+.boulevard-road::after {
+    content: "";
     position: absolute;
-    bottom: 34px;
-    right: 7%;
-    width: min(560px, 68vw);
-    max-height: 210px;
-    object-fit: contain;
-    filter: drop-shadow(0 18px 16px rgba(28, 34, 41, .32));
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    height: 4px;
+    background: var(--paint);
+    opacity: 0.75;
+}
+
+/* Контейнер за колата (влизане в кадър) */
+.hero-car-wrap {
+    position: absolute;
+    bottom: 16px;
+    right: 4%;
+    width: min(740px, 74vw);
+    z-index: 4;
     transform: translateX(-120vw);
-    animation: driveIn 2.4s var(--ease) .4s forwards;
-    z-index: 3;
+    animation: driveIn 2.2s var(--ease) .35s forwards;
+    pointer-events: none;
+}
+
+/* Естествено леко пружиниране на купето по пътя */
+.hero-car {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: carSuspension 1.4s ease-in-out infinite alternate;
+}
+
+/* Въртене на джантите */
+.hero-car .wheel-spin {
+    animation: spin .42s linear infinite;
+}
+
+/* Пулсиране на фара */
+.hero-car .headlight-cone {
+    animation: beam 2.4s ease-in-out infinite;
 }
 
 @media (max-width: 767.98px) {
     .stage {
-        height: 220px;
+        height: 230px;
     }
 
-    .boulevard-buildings {
-        bottom: 92px;
-        height: 128px;
+    .city-far, .city-near {
+        bottom: 88px;
+        transform: scale(0.75);
+        transform-origin: bottom left;
+        width: 133%;
     }
 
     .boulevard-sidewalk {
         bottom: 72px;
+        height: 18px;
     }
 
     .boulevard-road {
         height: 72px;
     }
 
-    .hero-car {
-        right: 1%;
-        bottom: 24px;
-        width: 82vw;
+    .hero-car-wrap {
+        right: 2%;
+        bottom: 14px;
+        width: 88vw;
     }
 }
-
 /* ---------- Форма за резервация ---------- */
 .booking {
     position: relative;
@@ -856,5 +1076,31 @@ body {
 
     .hero-car {
         transform: none;
+    }
+}
+
+@keyframes trackScroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes sidewalkScroll {
+    to {
+        background-position-x: -90px;
+    }
+}
+
+@keyframes carSuspension {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-2.5px) rotate(-0.3deg);
+    }
+
+    100% {
+        transform: translateY(0.5px) rotate(0.15deg);
     }
 }

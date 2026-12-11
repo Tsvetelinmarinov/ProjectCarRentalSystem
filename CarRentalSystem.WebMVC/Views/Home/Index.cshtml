@@ -59,7 +59,6 @@
 </svg>
 
 <div class="drumo">
-
     <!-- ===== Hero ===== -->
     <header class="hero full-bleed" id="top">
         <div class="hero-glow g1"></div>
@@ -89,13 +88,247 @@
             </div>
         </div>
 
-        <div class="stage" aria-hidden="true">
+        <div class="stage">
             <div class="boulevard">
-                <div class="boulevard-buildings"></div>
+                <!-- Слой 1: Далечен градски силует (бавен паралакс) -->
+                <div class="city-far" aria-hidden="true">
+                    <div class="city-far-track">
+                        <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                            <path fill="#d8dde2" d="M0 160V95h55V60h45v35h40V38h65v57h35V72h50v23h45V25h70v70h30V55h55v40h45V42h60v53h40V68h55v27h35V30h75v65h40V58h50v37h45V48h65v47h40V75h55v20h45V35h70v60h35V62h55v33h50V45h65v50h40V70h60v90Z" />
+                            <path fill="#c4ccd4" d="M0 160V115h70V80h55v35h50V52h80v63h45V88h60v27h55V45h85v70h40V75h65v40h55V62h70v53h50V85h65v30h45V50h85v65h50V78h60v37h55V68h75v47h50V90h65v25h55V55h80v60h45V82h65v33h60V65h75v95Z" />
+                        </svg>
+                        <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                            <path fill="#d8dde2" d="M0 160V95h55V60h45v35h40V38h65v57h35V72h50v23h45V25h70v70h30V55h55v40h45V42h60v53h40V68h55v27h35V30h75v65h40V58h50v37h45V48h65v47h40V75h55v20h45V35h70v60h35V62h55v33h50V45h65v50h40V70h60v90Z" />
+                            <path fill="#c4ccd4" d="M0 160V115h70V80h55v35h50V52h80v63h45V88h60v27h55V45h85v70h40V75h65v40h55V62h70v53h50V85h65v30h45V50h85v65h50V78h60v37h55V68h75v47h50V90h65v25h55V55h80v60h45V82h65v33h60V65h75v95Z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Слой 2: Близки градски сгради, витрини, лампи и дървета (среден паралакс) -->
+                <div class="city-near" aria-hidden="true">
+                    <div class="city-near-track">
+                        @for (var loop = 0; loop < 2; loop++)
+                        {
+                            <div class="city-block">
+                                <!-- Модерна офис сграда -->
+                                <div class="urban-bldg b-glass">
+                                    <div class="b-roof"></div>
+                                    <div class="b-windows">
+                                        <i></i><i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i><i></i>
+                                    </div>
+                                    <div class="b-ground"><span>CAFE</span></div>
+                                </div>
+
+                                <div class="street-lamp"></div>
+                                <div class="urban-tree"></div>
+
+                                <!-- Жилищна/градска кооперация -->
+                                <div class="urban-bldg b-stone">
+                                    <div class="b-cornice"></div>
+                                    <div class="b-windows">
+                                        <i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i>
+                                    </div>
+                                    <div class="b-ground"><span>RENT</span></div>
+                                </div>
+
+                                <div class="urban-tree"></div>
+
+                                <!-- Хотел / Бизнес център -->
+                                <div class="urban-bldg b-modern">
+                                    <div class="b-roof"></div>
+                                    <div class="b-windows">
+                                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                                    </div>
+                                    <div class="b-ground"><span>HOTEL</span></div>
+                                </div>
+
+                                <div class="street-lamp"></div>
+                                <div class="urban-tree"></div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Слой 3: Тротоар и булевард -->
                 <div class="boulevard-sidewalk"></div>
-                <div class="boulevard-road"></div>
+                <div class="boulevard-road">
+                    <div class="road-reflection"></div>
+                </div>
             </div>
-            <img class="hero-car" src="" alt="" />
+
+            <!-- Детайлен модерен автомобил -->
+            <div class="hero-car-wrap">
+                <svg class="hero-car" viewBox="0 0 820 260" role="img" aria-label="Модерен тъмносин спортен седан, движещ се по градски булевард">
+                    <defs>
+                        <!-- Металик боя на купето -->
+                        <linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#5d93b8" />
+                            <stop offset="22%" stop-color="#2c5e82" />
+                            <stop offset="52%" stop-color="#173852" />
+                            <stop offset="78%" stop-color="#0e2436" />
+                            <stop offset="100%" stop-color="#1f4663" />
+                        </linearGradient>
+
+                        <!-- Горен светлинен блик по линията на купето -->
+                        <linearGradient id="carHighlight" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+                            <stop offset="35%" stop-color="#cce7fa" stop-opacity="0.75" />
+                            <stop offset="70%" stop-color="#ffffff" stop-opacity="0.85" />
+                            <stop offset="100%" stop-color="#cce7fa" stop-opacity="0.2" />
+                        </linearGradient>
+
+                        <!-- Тонирани стъкла с отблясък -->
+                        <linearGradient id="glassGrad" x1="0" y1="0" x2="0.8" y2="1">
+                            <stop offset="0%" stop-color="#3b5366" />
+                            <stop offset="40%" stop-color="#182631" />
+                            <stop offset="100%" stop-color="#0b1218" />
+                        </linearGradient>
+
+                        <!-- Алуминиева джанта -->
+                        <radialGradient id="rimGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#e8edf0" />
+                            <stop offset="55%" stop-color="#9aa6b0" />
+                            <stop offset="85%" stop-color="#dce2e6" />
+                            <stop offset="100%" stop-color="#525d66" />
+                        </radialGradient>
+
+                        <!-- Светлинен сноп от фара -->
+                        <linearGradient id="headlightBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+                            <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.65" />
+                            <stop offset="50%" stop-color="#fff8d6" stop-opacity="0.2" />
+                            <stop offset="100%" stop-color="#fff8d6" stop-opacity="0" />
+                        </linearGradient>
+
+                        <filter id="softShadow" x="-15%" y="-50%" width="130%" height="200%">
+                            <feGaussianBlur stdDeviation="7" />
+                        </filter>
+                    </defs>
+
+                    <!-- Сноп светлина от фара -->
+                    <polygon points="738,142 820,128 820,192 738,162" fill="url(#headlightBeam)" class="headlight-cone" />
+
+                    <!-- Сянка под автомобила на асфалта -->
+                    <ellipse cx="405" cy="224" rx="335" ry="15" fill="#090d12" opacity="0.65" filter="url(#softShadow)" />
+                    <ellipse cx="405" cy="222" rx="300" ry="7" fill="#05080b" opacity="0.85" />
+
+                    <!-- Основно купе (Фастбек / Спортен седан) -->
+                    <path d="M56 174
+                    C52 156, 62 136, 86 128
+                    L168 114
+                    C216 74, 266 56, 336 55
+                    L442 55
+                    C498 56, 542 80, 588 116
+                    L712 130
+                    C742 135, 756 150, 760 172
+                    L762 192
+                    C762 204, 750 210, 734 210
+                    L662 210
+                    C660 162, 582 162, 580 210
+                    L244 210
+                    C242 162, 164 162, 162 210
+                    L84 210
+                    C64 210, 56 198, 56 174 Z"
+                          fill="url(#carPaint)" stroke="#0d2130" stroke-width="2.5" />
+
+                    <!-- Калници / Арки над колелата -->
+                    <path d="M154 208 C156 152, 250 152, 252 208" fill="none" stroke="#0b1b26" stroke-width="7" />
+                    <path d="M572 208 C574 152, 668 152, 670 208" fill="none" stroke="#0b1b26" stroke-width="7" />
+
+                    <!-- Остъкляване (Предно, странични и задно стъкло) -->
+                    <path d="M192 113
+                    C232 78, 276 64, 336 63
+                    L438 63
+                    C486 64, 524 84, 562 114
+                    L192 113 Z"
+                          fill="url(#glassGrad)" stroke="#132533" stroke-width="3" />
+
+                    <!-- Хромирана лайсна около прозорците -->
+                    <path d="M192 113 C232 78, 276 64, 336 63 L438 63 C486 64, 524 84, 562 114"
+                          fill="none" stroke="#cbd6de" stroke-width="2.2" opacity="0.85" />
+
+                    <!-- Средна колона (B-pillar) и рамки на вратите -->
+                    <path d="M376 63 L370 114" stroke="#0c151c" stroke-width="9" />
+                    <path d="M266 69 L254 114" stroke="#0c151c" stroke-width="5" />
+                    <path d="M474 72 L494 114" stroke="#0c151c" stroke-width="4" />
+
+                    <!-- Странично огледало -->
+                    <path d="M518 112 L542 103 C550 103, 553 111, 545 117 L522 119 Z" fill="#1d4663" stroke="#0d2130" stroke-width="2" />
+
+                    <!-- Линии на вратите, прага и светлосенки -->
+                    <path d="M115 134 Q410 124 702 136" fill="none" stroke="url(#carHighlight)" stroke-width="2.5" />
+                    <path d="M258 175 L566 175" stroke="#427aa1" stroke-width="2.5" opacity="0.6" />
+                    <path d="M248 196 L576 196" stroke="#091620" stroke-width="5" />
+
+                    <!-- Фуги на вратите -->
+                    <path d="M372 116 L368 194 M516 118 L522 192" fill="none" stroke="#0b1d29" stroke-width="2" opacity="0.8" />
+
+                    <!-- Дръжки на вратите -->
+                    <rect x="322" y="136" width="24" height="5" rx="2.5" fill="#a8c4d9" />
+                    <rect x="462" y="137" width="24" height="5" rx="2.5" fill="#a8c4d9" />
+
+                    <!-- Преден LED фар -->
+                    <path d="M686 140 L745 144 C750 148, 748 156, 738 158 L692 153 Z" fill="#182630" stroke="#0e1a24" stroke-width="1.5" />
+                    <path d="M691 144 L742 147 L736 154 L695 150" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="728" cy="149" r="3.5" fill="#e0f7ff" />
+
+                    <!-- Предна решетка / въздухозаборник -->
+                    <path d="M724 172 L758 171 L756 196 L716 196 Z" fill="#0d1318" />
+                    <path d="M726 178 H756 M723 185 H755 M720 191 H754" stroke="#2c3942" stroke-width="2" />
+
+                    <!-- Заден LED стоп -->
+                    <path d="M58 140 L98 136 L104 148 L56 153 Z" fill="#9e1b24" />
+                    <path d="M60 144 L97 141" stroke="#ff4d5a" stroke-width="3" stroke-linecap="round" />
+
+                    <!-- Ауспух -->
+                    <rect x="64" y="196" width="22" height="8" rx="3" fill="#cfd6dc" />
+
+                    <!-- ЗАДНО КОЛЕЛО -->
+                    <g class="wheel-spin" style="transform-origin: 203px 198px;">
+                        <circle cx="203" cy="198" r="41" fill="#111519" />
+                        <circle cx="203" cy="198" r="38" fill="none" stroke="#232a30" stroke-width="3" />
+                        <!-- Спирачен диск и апарат -->
+                        <circle cx="203" cy="198" r="22" fill="#68727a" />
+                        <path d="M214 182 A20 20 0 0 1 221 202" fill="none" stroke="#f7b801" stroke-width="6" stroke-linecap="round" />
+                        <!-- Джанта -->
+                        <circle cx="203" cy="198" r="30" fill="none" stroke="url(#rimGrad)" stroke-width="4" />
+                        <g stroke="url(#rimGrad)" stroke-width="3.5" stroke-linecap="round">
+                            <line x1="203" y1="168" x2="203" y2="228" />
+                            <line x1="173" y1="198" x2="233" y2="198" />
+                            <line x1="182" y1="177" x2="224" y2="219" />
+                            <line x1="224" y1="177" x2="182" y2="219" />
+                            <line x1="190" y1="171" x2="216" y2="225" />
+                            <line x1="216" y1="171" x2="190" y2="225" />
+                        </g>
+                        <circle cx="203" cy="198" r="8" fill="#1a242b" stroke="#dce2e6" stroke-width="2" />
+                    </g>
+
+                    <!-- ПРЕДНО КОЛЕЛО -->
+                    <g class="wheel-spin" style="transform-origin: 621px 198px;">
+                        <circle cx="621" cy="198" r="41" fill="#111519" />
+                        <circle cx="621" cy="198" r="38" fill="none" stroke="#232a30" stroke-width="3" />
+                        <!-- Спирачен диск и апарат -->
+                        <circle cx="621" cy="198" r="22" fill="#68727a" />
+                        <path d="M604 183 A20 20 0 0 0 601 203" fill="none" stroke="#f7b801" stroke-width="6" stroke-linecap="round" />
+                        <!-- Джанта -->
+                        <circle cx="621" cy="198" r="30" fill="none" stroke="url(#rimGrad)" stroke-width="4" />
+                        <g stroke="url(#rimGrad)" stroke-width="3.5" stroke-linecap="round">
+                            <line x1="621" y1="168" x2="621" y2="228" />
+                            <line x1="591" y1="198" x2="651" y2="198" />
+                            <line x1="600" y1="177" x2="642" y2="219" />
+                            <line x1="642" y1="177" x2="600" y2="219" />
+                            <line x1="608" y1="171" x2="634" y2="225" />
+                            <line x1="634" y1="171" x2="608" y2="225" />
+                        </g>
+                        <circle cx="621" cy="198" r="8" fill="#1a242b" stroke="#dce2e6" stroke-width="2" />
+                    </g>
+                </svg>
+            </div>
         </div>
     </header>
 
