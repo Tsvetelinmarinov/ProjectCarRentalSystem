@@ -36,3 +36,144 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+a {
+  color: #0077cc;
+}
+
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: 64px;
+  padding: .45rem 0;
+  background: rgba(255, 255, 255, .92);
+  border-bottom: 1px solid #d2d2d7;
+  box-shadow: none;
+  backdrop-filter: saturate(180%) blur(16px);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-right: 1.5rem;
+  color: #1d1d1f;
+  white-space: normal;
+  text-decoration: none;
+}
+
+.site-brand:hover,
+.site-brand:focus {
+  color: #1d1d1f;
+}
+
+.site-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 0;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+
+.site-brand-name {
+  display: flex;
+  flex-direction: column;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.2;
+}
+
+.site-brand-name strong {
+  color: #1d1d1f;
+  font-weight: 700;
+}
+
+.site-brand-name small {
+  margin-top: .18rem;
+  color: #6e6e73;
+  font-size: .53rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.site-navbar .navbar-toggler {
+  padding: .35rem .55rem;
+  border-color: #d2d2d7;
+  border-radius: 8px;
+}
+
+.site-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(0, 113, 227, .18);
+}
+
+.site-navbar .navbar-collapse {
+  align-items: center;
+}
+
+.site-account-nav {
+  margin-left: auto;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.site-navbar .site-nav-link {
+  padding: .5rem .75rem;
+  border-radius: 6px;
+  color: #424245;
+  font-size: .88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.site-navbar .site-nav-link:hover,
+.site-navbar .site-nav-link:focus-visible {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.site-navbar .site-nav-login {
+  display: inline-block;
+  margin: .15rem 0;
+  padding: .5rem .75rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.site-navbar .site-nav-login:hover,
+.site-navbar .site-nav-login:focus-visible {
+  background: #f5f5f7;
+  color: #0071e3;
+}
+
+.site-navbar :focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .site-navbar .navbar-collapse {
+    margin-top: .55rem;
+    padding-top: .45rem;
+    border-top: 1px solid #e8e8ed;
+  }
+
+  .site-account-nav {
+    align-items: flex-end !important;
+    padding-bottom: .2rem;
+    text-align: right;
+  }
+}
