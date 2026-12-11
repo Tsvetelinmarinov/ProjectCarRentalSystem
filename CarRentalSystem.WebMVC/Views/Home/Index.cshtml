@@ -1,7 +1,345 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Наем на автомобили";
+
+    var cars = new[]
+    {
+        new { Name = "Toyota Yaris Hybrid", Cat = "eco",     CatLabel = "Икономичен", Type = "sedan", Color = "#e4572e", Price = 49,  Seats = 5, Gear = "Автоматик", Fuel = "Хибрид",  Bags = 2 },
+        new { Name = "Škoda Octavia",       Cat = "eco",     CatLabel = "Икономичен", Type = "sedan", Color = "#4a6fa5", Price = 59,  Seats = 5, Gear = "Ръчни",     Fuel = "Дизел",   Bags = 3 },
+        new { Name = "Dacia Duster",        Cat = "suv",     CatLabel = "SUV",        Type = "suv",   Color = "#2a9d8f", Price = 69,  Seats = 5, Gear = "Ръчни",     Fuel = "Дизел",   Bags = 3 },
+        new { Name = "Hyundai Tucson",      Cat = "suv",     CatLabel = "SUV",        Type = "suv",   Color = "#9aa5b1", Price = 89,  Seats = 5, Gear = "Автоматик", Fuel = "Хибрид",  Bags = 4 },
+        new { Name = "BMW 520d",            Cat = "premium", CatLabel = "Премиум",    Type = "sedan", Color = "#2b3a67", Price = 139, Seats = 5, Gear = "Автоматик", Fuel = "Дизел",   Bags = 3 },
+        new { Name = "Tesla Model 3",       Cat = "premium", CatLabel = "Премиум",    Type = "sport", Color = "#c1121f", Price = 149, Seats = 5, Gear = "Автоматик", Fuel = "Електро", Bags = 2 }
+    };
+
+    var places = new[] { "Летище София", "Централна гара", "НДК", "Бизнес парк София", "Mall of Sofia" };
+
+    var reviews = new[]
+    {
+        new { Name = "Мария Георгиева", City = "София",   Text = "Взех колата от летището за по-малко от пет минути. Без скрити такси и с много любезен екип. Следващия път пак при тях." },
+        new { Name = "Иван Петров",     City = "София", Text = "Резервирах Tucson за семейна почивка. Колата беше чиста, с пълен резервоар, а връщането стана за минути." },
+        new { Name = "Георги Стоянов",  City = "София",   Text = "Променихме датите в последния момент и не платихме нищо допълнително. Така трябва да изглежда добрата услуга." }
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+@section Design {
+    <link rel="stylesheet" href="~/css/homePageDesign.css"/>
+}
+
+<div class="scroll-progress" id="progress"></div>
+
+<!-- SVG символи за автомобилите -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="car-sedan" viewBox="0 0 400 140">
+            <path fill="currentColor" d="M18 102V84Q18 76 28 74L92 64L128 34Q134 28 144 28H258Q268 28 275 34L312 64L372 72Q386 74 386 86V102Z" />
+            <path fill="#0f1418" opacity=".78" d="M138 41H198V63H112ZM206 41H254L284 63H206Z" />
+            <g fill="#0f1418"><circle cx="92" cy="104" r="24" /><circle cx="312" cy="104" r="24" /></g>
+            <g fill="#cfd5da"><circle cx="92" cy="104" r="12" /><circle cx="312" cy="104" r="12" /></g>
+        </symbol>
+        <symbol id="car-suv" viewBox="0 0 400 140">
+            <path fill="currentColor" d="M16 104V80Q16 70 28 68L84 60L112 26Q118 20 128 20H284Q294 20 300 26L330 58L374 66Q388 68 388 82V104Z" />
+            <path fill="#0f1418" opacity=".78" d="M124 33H196V58H100ZM204 33H282L312 58H204Z" />
+            <g fill="#0f1418"><circle cx="94" cy="106" r="26" /><circle cx="310" cy="106" r="26" /></g>
+            <g fill="#cfd5da"><circle cx="94" cy="106" r="13" /><circle cx="310" cy="106" r="13" /></g>
+        </symbol>
+        <symbol id="car-sport" viewBox="0 0 400 140">
+            <path fill="currentColor" d="M14 100V86Q14 78 26 76L110 66L170 40Q178 36 190 36H236Q250 36 260 44L296 66L376 74Q388 76 388 88V100Z" />
+            <path fill="#0f1418" opacity=".78" d="M180 46H232Q242 46 250 53L270 66H130Z" />
+            <g fill="#0f1418"><circle cx="96" cy="102" r="22" /><circle cx="306" cy="102" r="22" /></g>
+            <g fill="#cfd5da"><circle cx="96" cy="102" r="11" /><circle cx="306" cy="102" r="11" /></g>
+        </symbol>
+    </defs>
+</svg>
+
+<div class="drumo">
+
+    <!-- ===== Hero ===== -->
+    <header class="hero full-bleed" id="top">
+        <div class="hero-glow g1"></div>
+        <div class="hero-glow g2"></div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h1>
+                        <span class="w" style="--i:0">Колата</span>
+                        <span class="w" style="--i:1">ти</span>
+                        <span class="w" style="--i:2">е</span>
+                        <span class="w" style="--i:3">готова.</span>
+                        <span class="w" style="--i:4">Пътят</span>
+                        <span class="w" style="--i:5">също.</span>
+                    </h1>
+                    <p class="hero-lead">Над 150 автомобила на 5 места в София. Без скрити такси и с безплатна отмяна до 24 часа преди наемането.</p>
+                    <div class="hero-actions d-flex flex-wrap gap-3 mt-4">
+                        <a href="#fleet" class="btn btn-paint btn-lg">Виж автомобилите</a>
+                        <a href="#how" class="btn btn-ghost btn-lg">Как работи</a>
+                    </div>
+                    <p class="hero-rating mt-4 mb-0">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        &nbsp;4,9 от 2 300 отзива
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+            <div class="mountains"></div>
+            <div class="road">
+                <div class="hero-car">
+                    <svg viewBox="0 0 400 140">
+                        <defs>
+                            <linearGradient id="beamGrad" x1="0" x2="1">
+                                <stop offset="0" stop-color="#f7b801" stop-opacity=".8" />
+                                <stop offset="1" stop-color="#f7b801" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        <path class="beam" d="M384 80L540 56V112L384 92Z" fill="url(#beamGrad)" />
+                        <path fill="#f7b801" d="M18 102V84Q18 76 28 74L92 64L128 34Q134 28 144 28H258Q268 28 275 34L312 64L372 72Q386 74 386 86V102Z" />
+                        <path fill="#0f1418" opacity=".78" d="M138 41H198V63H112ZM206 41H254L284 63H206Z" />
+                        <rect x="372" y="78" width="14" height="7" rx="3" fill="#fff6d6" />
+                        <g class="wheel">
+                            <circle cx="92" cy="104" r="24" fill="#0f1418" />
+                            <circle cx="92" cy="104" r="13" fill="#cfd5da" />
+                            <path d="M92 94V114M82 104H102M85 97L99 111M99 97L85 111" stroke="#0f1418" stroke-width="3" />
+                        </g>
+                        <g class="wheel">
+                            <circle cx="312" cy="104" r="24" fill="#0f1418" />
+                            <circle cx="312" cy="104" r="13" fill="#cfd5da" />
+                            <path d="M312 94V114M302 104H322M305 97L319 111M319 97L305 111" stroke="#0f1418" stroke-width="3" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Резервация ===== -->
+    <section class="booking full-bleed" id="booking">
+        <div class="container">
+            <form class="booking-card reveal" method="get" action="/Cars/Search">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="form-floating">
+                            <select class="form-select" id="pickup" name="pickup">
+                                @foreach (var p in places)
+                                {
+                                    <option value="@p">@p</option>
+                                }
+                            </select>
+                            <label for="pickup">Място на получаване</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <div class="form-floating">
+                            <input type="date" class="form-control" id="from" name="from" required />
+                            <label for="from">От дата</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 col-6">
+                        <div class="form-floating">
+                            <input type="date" class="form-control" id="to" name="to" required />
+                            <label for="to">До дата</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <div class="form-floating">
+                            <select class="form-select" id="class" name="category">
+                                <option value="">Всички</option>
+                                <option value="eco">Икономични</option>
+                                <option value="suv">SUV</option>
+                                <option value="premium">Премиум</option>
+                            </select>
+                            <label for="class">Клас</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <button type="submit" class="btn btn-paint">Покажи колите</button>
+                    </div>
+                </div>
+                <div class="form-check mt-3 mb-0">
+                    <input class="form-check-input" type="checkbox" id="otherReturn" data-bs-toggle="collapse" data-bs-target="#returnPlace" aria-controls="returnPlace" aria-expanded="false" />
+                    <label class="form-check-label" for="otherReturn">Връщане на друго място</label>
+                </div>
+                <div class="collapse mt-3" id="returnPlace">
+                    <div class="form-floating">
+                        <select class="form-select" id="dropoff" name="dropoff">
+                            @foreach (var p in places)
+                            {
+                                <option value="@p">@p</option>
+                            }
+                        </select>
+                        <label for="dropoff">Място на връщане</label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Статистика ===== -->
+    <section class="section pb-0 full-bleed band">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3 reveal" style="--d:1"><div class="stat-num"><span class="counter" data-count="150" data-suffix="+">0</span></div><div class="stat-label">автомобила</div></div>
+                <div class="col-6 col-md-3 reveal" style="--d:2"><div class="stat-num"><span class="counter" data-count="5">0</span></div><div class="stat-label">места в София</div></div>
+                <div class="col-6 col-md-3 reveal" style="--d:3"><div class="stat-num"><span class="counter" data-count="24" data-suffix="/7">0</span></div><div class="stat-label">помощ по пътя</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Автопарк ===== -->
+    <section class="section full-bleed band" id="fleet">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+                <div class="reveal">
+                    <h2 class="section-title">Избери своята кола</h2>
+                    <p class="section-lead mb-0">Всички цени са за ден и включват застраховка, неограничени километри и ДДС.</p>
+                </div>
+                <div class="filters reveal" role="group" aria-label="Филтър по клас" style="--d:1">
+                    <button class="filter-btn active" data-filter="all">Всички</button>
+                    <button class="filter-btn" data-filter="eco">Икономични</button>
+                    <button class="filter-btn" data-filter="suv">SUV</button>
+                    <button class="filter-btn" data-filter="premium">Премиум</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="fleetGrid">
+                @foreach (var c in cars)
+                {
+                    <div class="col-md-6 col-xl-4 car-col" data-cat="@c.Cat">
+                        <article class="car-card">
+                            <span class="car-badge">@c.CatLabel</span>
+                            <div class="car-stage" style="--car:@c.Color">
+                                <svg class="car-svg" viewBox="0 0 400 140" aria-hidden="true"><use href="@("#car-" + c.Type)" /></svg>
+                            </div>
+                            <div class="car-body">
+                                <h3 class="h5 mb-0">@c.Name</h3>
+                                <div class="car-specs">
+                                    <span><i class="bi bi-people"></i>@c.Seats места</span>
+                                    <span><i class="bi bi-gear-wide-connected"></i>@c.Gear</span>
+                                    <span><i class="bi bi-fuel-pump"></i>@c.Fuel</span>
+                                    <span><i class="bi bi-suitcase2"></i>@c.Bags куфара</span>
+                                </div>
+                                <div class="car-foot">
+                                    <div class="car-price">@c.Price&nbsp;€ <small>/ ден</small></div>
+                                    <a class="btn btn-dark-pill" href="/Cars/Reserve?model=@Uri.EscapeDataString(c.Name)">Резервирай</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Локации ===== -->
+    <div class="marquee full-bleed" aria-label="Места за получаване и връщане в София">
+        <div class="marquee-track">
+            @for (var i = 0; i < 4; i++)
+            {
+                foreach (var p in places)
+                {
+                    <div class="marquee-item"><i class="bi bi-geo-alt-fill"></i>@p</div>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- ===== Как работи ===== -->
+    <section class="section full-bleed band" id="how">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="section-title">Три стъпки до ключовете</h2>
+                <p class="section-lead mx-auto">Цялата резервация отнема около две минути.</p>
+            </div>
+            <div class="row g-4 text-center steps" id="steps">
+                <div class="col-md-4 step reveal" style="--d:0">
+                    <div class="step-num"><i class="bi bi-search"></i></div>
+                    <h3 class="h5">Избери кола</h3>
+                    <p class="text-muted mb-0">Задай място и дати, после избери модела, който ти пасва.</p>
+                </div>
+                <div class="col-md-4 step reveal" style="--d:1">
+                    <div class="step-num"><i class="bi bi-calendar-check"></i></div>
+                    <h3 class="h5">Резервирай онлайн</h3>
+                    <p class="text-muted mb-0">Плащаш безопасно с карта или при получаване.</p>
+                </div>
+                <div class="col-md-4 step reveal" style="--d:2">
+                    <div class="step-num"><i class="bi bi-key"></i></div>
+                    <h3 class="h5">Вземи ключовете</h3>
+                    <p class="text-muted mb-0">Покажи документите си и тръгни. Можем да доставим колата и до адрес.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Предимства ===== -->
+    <section class="section why full-bleed" id="why">
+        <div class="container">
+            <div class="mb-5 reveal">
+                <h2 class="section-title">Наемане без изненади</h2>
+                <p class="section-lead">Цената, която виждаш при резервацията, е цената, която плащаш.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal" style="--d:0"><div class="why-item"><div class="why-icon"><i class="bi bi-receipt"></i></div><h3 class="h6">Без скрити такси</h3><p>Застраховка, ДДС и неограничени километри са включени.</p></div></div>
+                <div class="col-md-6 col-lg-3 reveal" style="--d:1"><div class="why-item"><div class="why-icon"><i class="bi bi-arrow-counterclockwise"></i></div><h3 class="h6">Безплатна отмяна</h3><p>Отмени или промени резервацията до 24 часа преди наемането.</p></div></div>
+                <div class="col-md-6 col-lg-3 reveal" style="--d:2"><div class="why-item"><div class="why-icon"><i class="bi bi-headset"></i></div><h3 class="h6">Помощ 24/7</h3><p>Екипът ни е на телефона денонощно, ако нещо се случи по пътя.</p></div></div>
+                <div class="col-md-6 col-lg-3 reveal" style="--d:3"><div class="why-item"><div class="why-icon"><i class="bi bi-geo-alt"></i></div><h3 class="h6">Доставка до адрес</h3><p>Оставяме колата пред хотела, дома или терминала на летището.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Отзиви ===== -->
+    <section class="section full-bleed band" id="reviews">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="section-title">Какво казват клиентите</h2>
+            </div>
+            <div id="reviewCarousel" class="carousel slide reveal" data-bs-ride="carousel" data-bs-interval="6000">
+                <div class="carousel-inner">
+                    @for (var i = 0; i < reviews.Length; i++)
+                    {
+                        var r = reviews[i];
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <div class="review">
+                                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                <blockquote>@r.Text</blockquote>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar">@r.Name.Substring(0, 1)</div>
+                                    <div><strong>@r.Name</strong><div class="text-muted small">@r.City</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="carousel-indicators">
+                    @for (var i = 0; i < reviews.Length; i++)
+                    {
+                        <button type="button" data-bs-target="#reviewCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-label="Отзив @(i + 1)"></button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="full-bleed band pb-5">
+        <div class="container">
+            <div class="cta reveal">
+                <h2 class="mb-3" style="font-size:clamp(1.6rem,3.4vw,2.6rem)">Готов ли си да потегляш?</h2>
+                <p class="mb-4 mx-auto" style="max-width:46ch">Резервирай днес и вземи ключовете още утре. Отмяната до 24 часа преди наемането е безплатна.</p>
+                <a href="#booking" class="btn btn-dark-pill">Започни резервация</a>
+            </div>
+        </div>
+    </section>
+
+    <button class="to-top" id="toTop" aria-label="Нагоре"><i class="bi bi-arrow-up"></i></button>
 </div>
+
+@section Scripts {
+    <script src="~/js/homePageScript.js"></script>
+}
